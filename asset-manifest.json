@@ -1,0 +1,16 @@
+{
+  "files": {
+    "main.css": "/astronomy-tools-new/static/css/main.7abb5069.css",
+    "main.js": "/astronomy-tools-new/static/js/main.6ef619e9.js",
+    "static/js/787.b0befcc8.chunk.js": "/astronomy-tools-new/static/js/787.b0befcc8.chunk.js",
+    "static/media/nebula.jpg": "/astronomy-tools-new/static/media/nebula.e0ebbb2f6d79a5eaabb4.jpg",
+    "index.html": "/astronomy-tools-new/index.html",
+    "main.7abb5069.css.map": "/astronomy-tools-new/static/css/main.7abb5069.css.map",
+    "main.6ef619e9.js.map": "/astronomy-tools-new/static/js/main.6ef619e9.js.map",
+    "787.b0befcc8.chunk.js.map": "/astronomy-tools-new/static/js/787.b0befcc8.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.7abb5069.css",
+    "static/js/main.6ef619e9.js"
+  ]
+}
