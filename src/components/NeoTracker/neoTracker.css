@@ -1,0 +1,68 @@
+.neo-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.neo-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  text-align: left;
+}
+
+.neo-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.neo-card-header h4 {
+  margin: 0;
+}
+
+.neo-hazard-badge {
+  background: rgba(255, 123, 114, 0.15);
+  color: var(--color-error);
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-sm);
+  padding: 2px 10px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.neo-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-2);
+}
+
+.neo-stat-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.neo-stat-value {
+  display: block;
+  font-weight: bold;
+}
+
+.neo-jpl-link {
+  display: inline-block;
+  margin-top: var(--space-2);
+  color: var(--color-accent-hover);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.neo-jpl-link:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,50 @@
+.earth-view-layout {
+  margin-top: var(--space-3);
+}
+
+.earth-view-image {
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 1/1;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  background: black;
+}
+
+.earth-view-caption {
+  max-width: 600px;
+  margin: var(--space-2) auto 0;
+}
+
+.earth-view-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  max-height: 200px;
+  overflow-y: auto;
+  padding: var(--space-2);
+}
+
+.earth-thumb {
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  overflow: hidden;
+  width: 60px;
+  height: 60px;
+}
+
+.earth-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.earth-thumb--active {
+  border-color: var(--color-accent-hover);
+}

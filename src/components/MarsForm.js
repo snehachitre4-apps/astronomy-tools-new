@@ -1,80 +1,79 @@
-//Displays input form for the mars and handles API call for getting mars data.
-
+import React, { useState } from "react";
 import Select from "react-select";
-import React, {useState} from "react";
 import Gallery from "./Gallery";
+import Button from "./common/Button";
+import LoadingSpinner from "./common/LoadingSpinner";
+import ErrorBadge from "./common/ErrorBadge";
+import { fetchRandomRoverPhotos } from "../api/marsRoverClient";
 
-const NASA_MARS_PHOTOS_URL = process.env.REACT_APP_MARS_PHOTOS_ENDPOINT;
-const NASA_API_KEY = process.env.REACT_APP_NASA_API_KEY;
-console.log("before function :  ",NASA_MARS_PHOTOS_URL);
+// Spirit and Opportunity are decommissioned and have no live public photo
+// feed anymore (NASA's official Mars Photos API backend is dead, and JPL's
+// raw-image feeds only cover the two active/recent rovers below).
+const Rovers = [
+    { label: "Curiosity", value: "curiosity" },
+    { label: "Perseverance", value: "perseverance" }
+];
 
-
-export default function MarsForm(){
-    var sol=1000;
+export default function MarsForm() {
     const [choice, setUserChoice] = useState("");
-    
-    // console.log(baseURL);
-   
-    const [data, setData] = useState();
-    // const [isLoading, setIsLoading] = useState(false);
+    const [data, setData] = useState(null);
+    const [isLoading, setIsLoading] = useState(false);
     const [err, setErr] = useState('');
 
-    const Rovers = [
-        // { label: "__Select Rover", value: "" },
-        { label: "Spirit", value: "Spirit" },
-        { label: "Opportunity", value: "Opportunity" },
-        { label: "Curiosity", value: "Curiosity" }
-      ];
-    
-    const handleChange =(e) => {
-        setUserChoice(e.value);
-        console.log(e.value);
-    }
-      
-    const handleSubmit = async() =>{
-        
-        if (choice==="Spirit" || choice==="Opportunity")
-                {sol=2;}
-        const baseURL=`${NASA_MARS_PHOTOS_URL}rovers/${choice}/photos?sol=${sol}&api_key=${NASA_API_KEY}`;
-        console.log(baseURL);
-        
+    const loadPhotos = async (rover) => {
+        setIsLoading(true);
+        setErr('');
+
         try {
-            const response = await fetch(baseURL);
-      
-            if (!response.ok) {
-              throw new Error(`Error! status: ${response.status}`);
-            }
-      
-            const result = await response.json();
-           
-            console.log('result is: ',result);
-      
+            const result = await fetchRandomRoverPhotos(rover);
             setData(result);
-          } catch (err) {
-            setErr(err.message);
-            
-            // console.log(data);
+        } catch (error) {
+            setErr(error.message);
+            setData(null);
+        } finally {
+            setIsLoading(false);
+        }
+    };
 
-          }
-    }
+    const handleChange = (selectedOption) => {
+        const rover = selectedOption.value;
+        setUserChoice(rover);
+        setData(null);
+        loadPhotos(rover);
+    };
 
+    const handleShuffle = () => {
+        if (!choice) return;
+        loadPhotos(choice);
+    };
 
+    return (
+        <div className="mars-form-container">
+            <h3>Select a Mars Rover to explore.</h3>
+            <p className="sub-text">
+                We'll pull a random batch of real photos straight from JPL's raw image archive.
+            </p>
 
-    return(
-      <>
-        <div className="select-rover">
-            <h3>Select a Mars Rover to see the photos.</h3>
-            <Select   options={Rovers}
-             value={Rovers.find(obj => obj.value === choice)}
-             placeholder="Select a Rover" 
-            onChange={handleChange}
-             />
-            <button type="Submit" onClick={handleSubmit}>Get Photos</button>
-                    
+            <div className="select-row">
+                <Select
+                    options={Rovers}
+                    className="rover-select"
+                    placeholder="Select a Rover"
+                    onChange={handleChange}
+                />
+
+                <Button variant="accent" onClick={handleShuffle} disabled={isLoading || !choice}>
+                    🎲 Show Different Photos
+                </Button>
+            </div>
+
+            <ErrorBadge message={err} />
+
+            {isLoading ? (
+                <LoadingSpinner label="Scanning Martian Surface..." />
+            ) : (
+                data && <Gallery data={data} />
+            )}
         </div>
-        {data ? <Gallery data={data} /> : null} 
-        </>
     );
-
-
 }

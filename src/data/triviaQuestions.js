@@ -1,0 +1,268 @@
+const triviaQuestions = [
+  // --- Planets ---
+  {
+    id: "p1",
+    category: "Planets",
+    question: "Which planet is known as the Red Planet?",
+    choices: ["Mercury", "Venus", "Mars", "Jupiter"],
+    answerIndex: 2,
+  },
+  {
+    id: "p2",
+    category: "Planets",
+    question: "Which planet currently has the most known moons?",
+    choices: ["Jupiter", "Saturn", "Uranus", "Neptune"],
+    answerIndex: 1,
+  },
+  {
+    id: "p3",
+    category: "Planets",
+    question: "Which planet is closest to the Sun?",
+    choices: ["Venus", "Earth", "Mercury", "Mars"],
+    answerIndex: 2,
+  },
+  {
+    id: "p4",
+    category: "Planets",
+    question: "Which planet is home to the Great Red Spot, a giant storm?",
+    choices: ["Saturn", "Jupiter", "Neptune", "Mars"],
+    answerIndex: 1,
+  },
+  {
+    id: "p5",
+    category: "Planets",
+    question: "Which planet rotates almost on its side relative to its orbit?",
+    choices: ["Uranus", "Saturn", "Venus", "Mercury"],
+    answerIndex: 0,
+  },
+  {
+    id: "p6",
+    category: "Planets",
+    question: "Which planet has the fastest recorded winds in the solar system?",
+    choices: ["Jupiter", "Saturn", "Uranus", "Neptune"],
+    answerIndex: 3,
+  },
+  {
+    id: "p7",
+    category: "Planets",
+    question: "What is the largest planet in our solar system?",
+    choices: ["Saturn", "Jupiter", "Neptune", "Uranus"],
+    answerIndex: 1,
+  },
+  {
+    id: "p8",
+    category: "Planets",
+    question: "Which planet is closest in size to Earth, often called its 'twin'?",
+    choices: ["Mars", "Mercury", "Venus", "Jupiter"],
+    answerIndex: 2,
+  },
+  {
+    id: "p9",
+    category: "Planets",
+    question: "How many planets are currently recognized in our solar system?",
+    choices: ["7", "8", "9", "10"],
+    answerIndex: 1,
+  },
+
+  // --- Stars & Deep Sky ---
+  {
+    id: "s1",
+    category: "Stars & Deep Sky",
+    question: "What is the closest star to Earth, other than the Sun?",
+    choices: ["Alpha Centauri A", "Proxima Centauri", "Sirius", "Betelgeuse"],
+    answerIndex: 1,
+  },
+  {
+    id: "s2",
+    category: "Stars & Deep Sky",
+    question: "What type of star is our Sun?",
+    choices: ["Red giant", "White dwarf", "Yellow dwarf", "Neutron star"],
+    answerIndex: 2,
+  },
+  {
+    id: "s3",
+    category: "Stars & Deep Sky",
+    question: "What is the name of our home galaxy?",
+    choices: ["Andromeda", "Milky Way", "Triangulum", "Whirlpool"],
+    answerIndex: 1,
+  },
+  {
+    id: "s4",
+    category: "Stars & Deep Sky",
+    question: "What do astronomers call a recognizable pattern of stars?",
+    choices: ["Nebula", "Cluster", "Constellation", "Galaxy"],
+    answerIndex: 2,
+  },
+  {
+    id: "s5",
+    category: "Stars & Deep Sky",
+    question:
+      "What is the extremely dense collapsed core of a massive star called, after it explodes?",
+    choices: ["White dwarf", "Neutron star", "Red dwarf", "Protostar"],
+    answerIndex: 1,
+  },
+  {
+    id: "s6",
+    category: "Stars & Deep Sky",
+    question: "What is the nearest large galaxy to the Milky Way?",
+    choices: ["Triangulum Galaxy", "Sombrero Galaxy", "Andromeda Galaxy", "Whirlpool Galaxy"],
+    answerIndex: 2,
+  },
+  {
+    id: "s7",
+    category: "Stars & Deep Sky",
+    question: "What term describes a massive star exploding at the end of its life?",
+    choices: ["Supernova", "Solar flare", "Meteor", "Eclipse"],
+    answerIndex: 0,
+  },
+  {
+    id: "s8",
+    category: "Stars & Deep Sky",
+    question: "What is a region of space with gravity so strong that not even light can escape?",
+    choices: ["Wormhole", "Black hole", "Nebula", "Pulsar"],
+    answerIndex: 1,
+  },
+  {
+    id: "s9",
+    category: "Stars & Deep Sky",
+    question: "What is the brightest star in Earth's night sky, excluding the Sun?",
+    choices: ["Betelgeuse", "Polaris", "Sirius", "Vega"],
+    answerIndex: 2,
+  },
+
+  // --- Space History & Missions ---
+  {
+    id: "h1",
+    category: "Space History",
+    question: "Who was the first human to walk on the Moon?",
+    choices: ["Buzz Aldrin", "Neil Armstrong", "Yuri Gagarin", "John Glenn"],
+    answerIndex: 1,
+  },
+  {
+    id: "h2",
+    category: "Space History",
+    question: "What was the first artificial satellite launched into orbit?",
+    choices: ["Explorer 1", "Sputnik 1", "Vanguard 1", "Telstar 1"],
+    answerIndex: 1,
+  },
+  {
+    id: "h3",
+    category: "Space History",
+    question: "Which mission first landed astronauts on the Moon?",
+    choices: ["Apollo 8", "Apollo 10", "Apollo 11", "Apollo 13"],
+    answerIndex: 2,
+  },
+  {
+    id: "h4",
+    category: "Space History",
+    question: "Who was the first woman to travel to space?",
+    choices: ["Sally Ride", "Valentina Tereshkova", "Mae Jemison", "Eileen Collins"],
+    answerIndex: 1,
+  },
+  {
+    id: "h5",
+    category: "Space History",
+    question: "Which space shuttle broke apart during re-entry in 2003?",
+    choices: ["Challenger", "Columbia", "Atlantis", "Discovery"],
+    answerIndex: 1,
+  },
+  {
+    id: "h6",
+    category: "Space History",
+    question: "Which spacecraft was the first to reach interstellar space?",
+    choices: ["Voyager 1", "Pioneer 10", "New Horizons", "Cassini"],
+    answerIndex: 0,
+  },
+  {
+    id: "h7",
+    category: "Space History",
+    question: "In what year did NASA's Perseverance rover land on Mars?",
+    choices: ["2018", "2019", "2020", "2021"],
+    answerIndex: 3,
+  },
+  {
+    id: "h8",
+    category: "Space History",
+    question: "What was NASA's first space station called?",
+    choices: ["Mir", "Skylab", "Freedom", "ISS"],
+    answerIndex: 1,
+  },
+  {
+    id: "h9",
+    category: "Space History",
+    question: "Which country launched the first human into space?",
+    choices: ["United States", "Soviet Union", "China", "United Kingdom"],
+    answerIndex: 1,
+  },
+
+  // --- General Astronomy ---
+  {
+    id: "g1",
+    category: "General",
+    question: "What force keeps planets in orbit around the Sun?",
+    choices: ["Magnetism", "Gravity", "Friction", "Inertia alone"],
+    answerIndex: 1,
+  },
+  {
+    id: "g2",
+    category: "General",
+    question: "What is the point in an orbit closest to the Sun called?",
+    choices: ["Aphelion", "Perihelion", "Perigee", "Apogee"],
+    answerIndex: 1,
+  },
+  {
+    id: "g3",
+    category: "General",
+    question:
+      "What do we call a round body that orbits the Sun but hasn't cleared its orbital neighborhood, like Pluto?",
+    choices: ["Asteroid", "Moon", "Dwarf planet", "Comet"],
+    answerIndex: 2,
+  },
+  {
+    id: "g4",
+    category: "General",
+    question: "A 'light-year' is a unit used to measure what?",
+    choices: ["Time", "Distance", "Brightness", "Mass"],
+    answerIndex: 1,
+  },
+  {
+    id: "g5",
+    category: "General",
+    question:
+      "What is the boundary around a black hole beyond which nothing can escape called?",
+    choices: ["Event horizon", "Singularity", "Accretion disk", "Photon ring"],
+    answerIndex: 0,
+  },
+  {
+    id: "g6",
+    category: "General",
+    question:
+      "During a total lunar eclipse, the Moon often looks reddish. What is this effect commonly called?",
+    choices: ["Blue Moon", "Blood Moon", "Harvest Moon", "Super Moon"],
+    answerIndex: 1,
+  },
+  {
+    id: "g7",
+    category: "General",
+    question:
+      "What do we call a small icy body that develops a glowing tail as it nears the Sun?",
+    choices: ["Asteroid", "Meteoroid", "Comet", "Satellite"],
+    answerIndex: 2,
+  },
+  {
+    id: "g8",
+    category: "General",
+    question: "What is the layer of gases surrounding a planet called?",
+    choices: ["Exosphere", "Atmosphere", "Magnetosphere", "Stratosphere"],
+    answerIndex: 1,
+  },
+  {
+    id: "g9",
+    category: "General",
+    question: "What do we call the curved path an object follows around another object in space?",
+    choices: ["Trajectory", "Rotation", "Orbit", "Axis"],
+    answerIndex: 2,
+  },
+];
+
+export default triviaQuestions;

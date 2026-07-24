@@ -1,95 +1,116 @@
-h1,
-p {
-  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif  ;
-  text-align: center;
-}
-.imageDisplay{
-  aspect-ratio: 16/9;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-button {
-  background-color: #0e046e;
-  border-radius: 15px;
-  color: white;
-  padding: 15px 32px;
-  margin: 10px;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 16px;
-  font-weight: bold;
-}
-
-.flex-container {
+/* --- Mars rover select --- */
+.select-row {
   display: flex;
   justify-content: center;
- 
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-4);
 }
-.container {
+
+.rover-select {
+  min-width: 250px;
+  color: #333; /* For react-select text visibility */
+}
+
+/* --- APOD layout --- */
+.apod-main-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 80vh;
   width: 100%;
-  height: auto;
+  padding: var(--space-6) var(--space-4);
+  box-sizing: border-box;
+}
 
-}
-figcaption {
-  font-weight: bold;
-  padding-top: 10px;
-}
-p{
-  text-align: justify;
-  padding: 10px;
-}
-h1 {
-  padding: 40px;
+.custom-datepicker {
+  font-family: var(--font-mono);
   text-align: center;
-  background-image: url("../../public/nebula.jpg");
-  background-size: cover;
-  color: white;
-  font-size: 40px;
-
 }
 
-h6 {
-  padding: 10px;
-  text-align: left;
-  background-image: url("../../public/nebula.jpg");
-  background-size: cover;
-  color: white;
-  font-size: 20px;
+.result-display-area {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  justify-content: center;
 }
 
-span{
-  font-style: italic;
-  padding-bottom: 10px;
+.apod-result-container {
+  margin: var(--space-5) auto;
+  max-width: 1000px;
+  padding: var(--space-4);
+  background: #ffffff;
+  color: #333; /* Dark text for light container */
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
 }
-.select-rover{
- 
-  display:table;
-  justify-content:center;
-  padding-left: 80vh;
-  padding-top: 10px;
-}
-.carouselImage{
+
+.apod-main-image,
+.apod-video,
+.imageDisplay {
   aspect-ratio: 16/9;
   width: 100%;
-  height: fit-content;
-  object-fit: contain;
-  /* margin: 40px; */
-  
-}
-.carouselImageDisplay{
-
-  width: 100%;
   height: auto;
-
-}
-.content {
-  min-height: calc(100vh - 50px);
-}
-.footer {
-  height: 50px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  display: block;
 }
 
+.apod-source-link {
+  display: inline-block;
+  margin-top: var(--space-2);
+  color: var(--color-accent);
+  font-weight: bold;
+  text-decoration: none;
+}
 
+.apod-source-link:hover {
+  text-decoration: underline;
+}
 
+/* --- Telescope source picker --- */
+.source-picker {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+}
+
+.source-picker .btn {
+  margin: 0;
+}
+
+.source-picker .btn--ghost {
+  opacity: 0.7;
+}
+
+/* --- Mars gallery & carousel --- */
+.mars-gallery-container {
+  max-width: 900px;
+  margin: var(--space-4) auto;
+  padding: var(--space-3);
+  background: #1a1a1a;
+  border-radius: var(--radius-sm);
+}
+
+.carouselImage {
+  aspect-ratio: 16/9;
+  width: 100%;
+  object-fit: contain;
+}
+
+.carousel .legend {
+  background: rgba(11, 61, 145, 0.85) !important;
+  opacity: 1 !important;
+  font-size: 0.95rem !important;
+  border-radius: 5px;
+}
+
+@media (max-width: 600px) {
+  .apod-title {
+    font-size: 1.2rem;
+  }
+}

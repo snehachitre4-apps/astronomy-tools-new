@@ -1,88 +1,120 @@
-//This form will display when APOD button is clicked. displays date picker for APOD selection.
-
-import React, { useState ,useEffect} from "react";
+import React, { useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import "./styling.css";
 import Image from "./Image";
-// CSS Modules, react-datepicker-cssmodules.css// 
-import 'react-datepicker/dist/react-datepicker-cssmodules.css';
+import Card from "./common/Card";
+import Button from "./common/Button";
+import LoadingSpinner from "./common/LoadingSpinner";
+import ErrorBadge from "./common/ErrorBadge";
+import { fetchApod } from "../api/nasaClient";
+import { fetchLatestMissionArticle } from "../api/nasaNewsClient";
 
-const NASA_API_KEY = process.env.REACT_APP_NASA_API_KEY;
-const NASA_APOD_URL = process.env.REACT_APP_API_ENDPOINT;
+const SOURCES = [
+    { value: "apod", label: "NASA Pick" },
+    { value: "hubble", label: "Hubble" },
+    { value: "webb", label: "Webb" },
+];
 
-console.log("before function:   ",NASA_APOD_URL);
-
-export default function ApodForm(){
-    
-    
-    //state for picking input date
-    const [startDate, setStartDate] = useState(new Date()); 
-    let date=startDate.toJSON().slice(0,10);
-    
-   
-    const baseURL=`${NASA_APOD_URL}${NASA_API_KEY}&date=${date}&thumbs=true`;
-    console.log(baseURL);
-
-    const [data, setData] = useState();
-    // const [isLoading, setIsLoading] = useState(false);
+export default function ApodForm() {
+    const [source, setSource] = useState("apod");
+    const [startDate, setStartDate] = useState(new Date());
+    const [data, setData] = useState(null);
+    const [isLoading, setIsLoading] = useState(false);
     const [err, setErr] = useState('');
-    
 
-   
-    
+    let date = startDate.toJSON().slice(0, 10);
 
-    const handleClick = async() => {
-      if (startDate > new Date())
-        alert("Input Date can not be from future!")
-      else {
+    const handleApodFetch = async () => {
+        if (startDate > new Date()) {
+            alert("Input Date cannot be from the future!");
+            return;
+        }
+
+        setIsLoading(true);
+        setErr('');
+
         try {
-            const response = await fetch(baseURL);
-      
-            if (!response.ok) {
-              throw new Error(`Error! status: ${response.status}`);
-            }
-      
-            const result = await response.json();
-           
-            
+            const result = await fetchApod(date);
             setData(result);
-          } catch (err) {
+        } catch (err) {
             setErr(err.message);
-         
-        };
-      
-        console.log(data);
-      }
-          
-    }
+        } finally {
+            setIsLoading(false);
+        }
+    };
 
-    return (   
-        <div >
+    const loadMissionArticle = async (mission) => {
+        setIsLoading(true);
+        setErr('');
 
-            <h3>Please pick a date to display Astronomy Picture of the Day</h3>
-           
-            <DatePicker 
-                selected={startDate } 
-                dateFormat="yyyy-MM-dd"
-                onChange={(date) => {
-                    
-                    setStartDate(date);
-                    
-                  }}
-            />
-               
-              <button type="Submit" onClick={handleClick}> Get APOD</button>
-              {/*  //if the API call went through then displa the image.*/}
-                 {data ? <Image data={data} /> : null} 
-                 
-              </div>
-   
-   );
-            
+        try {
+            const result = await fetchLatestMissionArticle(mission);
+            setData(result);
+        } catch (error) {
+            setErr(error.message);
+        } finally {
+            setIsLoading(false);
+        }
+    };
 
-   
-    
+    const handleSourceChange = (nextSource) => {
+        setSource(nextSource);
+        setData(null);
+        setErr('');
 
-        
+        if (nextSource !== "apod") {
+            loadMissionArticle(nextSource);
+        }
+    };
+
+    return (
+    <div className="apod-main-layout">
+        <Card>
+            <h3>Mission Archive: Picture of the Day</h3>
+            <p className="sub-text">
+                {source === "apod"
+                    ? "Select a stardate to retrieve NASA's Astronomy Picture of the Day."
+                    : `Latest imagery and article from NASA's ${SOURCES.find(s => s.value === source).label} mission.`}
+            </p>
+
+            <div className="source-picker">
+                {SOURCES.map(({ value, label }) => (
+                    <Button
+                        key={value}
+                        variant={source === value ? "primary" : "ghost"}
+                        onClick={() => handleSourceChange(value)}
+                        disabled={isLoading}
+                    >
+                        {label}
+                    </Button>
+                ))}
+            </div>
+
+            {source === "apod" && (
+                <div className="input-group">
+                    <DatePicker
+                        selected={startDate}
+                        dateFormat="yyyy-MM-dd"
+                        onChange={(date) => setStartDate(date)}
+                        className="text-input custom-datepicker"
+                    />
+                    <Button onClick={handleApodFetch} disabled={isLoading}>
+                        {isLoading ? "TRANSCEIVING..." : "DATA RETRIEVAL"}
+                    </Button>
+                </div>
+            )}
+
+            <ErrorBadge message={err} />
+        </Card>
+
+        <div className="result-display-area">
+            {isLoading ? (
+                <LoadingSpinner label="LINKING TO JPL SERVERS..." />
+            ) : (
+                data && <Image data={data} />
+            )}
+        </div>
+    </div>
+);
 }

@@ -1,0 +1,20 @@
+.moon-phase-display {
+  margin-top: var(--space-4);
+  text-align: center;
+}
+
+.moon-phase-emoji {
+  font-size: 5rem;
+  line-height: 1;
+}
+
+.moon-phase-name {
+  margin-top: var(--space-2);
+}
+
+.moon-phase-illumination {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--color-accent-hover);
+  padding: var(--space-1) 0;
+}

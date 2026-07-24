@@ -1,55 +1,39 @@
-//displays the mars photos in Carousel format
-import MarsForm from "./MarsForm";
-import { useState } from "react";
-import ImageGallery from "react-image-gallery";
-
-import ReactDOM from 'react-dom';
-import "react-responsive-carousel/lib/styles/carousel.min.css"; // requires a loader
+import React from 'react';
 import { Carousel } from 'react-responsive-carousel';
-import styles from 'react-responsive-carousel/lib/styles/carousel.min.css';
+import "react-responsive-carousel/lib/styles/carousel.min.css"; 
+import "./styling.css";
 
-let photoArray=[];
-let photoObject={};
-//     
+export default function Gallery({ data }) {
+  // Guard clause: if data or photos are missing, show a message
+  if (!data || !data.photos || data.photos.length === 0) {
+    return <div className="no-data">No photos found for this date.</div>;
+  }
 
-export default function Gallery({data}){
-        //   console.log(data.photos.length);
-        // for (let idx=0;data.photos.length -1; idx++)
-        // {
-        //         // console.log(data.photos[idx]["img_src"]);
-        //         photoObject={
-        //                 "original": data.photos[idx]["img_src"],
-        //                 "thumbnail":  data.photos[idx]["img_src"]
-        //         }
-        //         photoArray.push(photoObject);
-        //         console.log(photoArray);
-        // }
-        
-    return(
-
-            <div className="container">
-           <Carousel autoPlay={false}
-      infiniteLoop={false}
-      showArrows={true}
-      showIndicators={false}
-      showThumbs={true}
-        interval={1000}
-        
-      >           
-        {data.photos.map((photo,id) => {
-                                // console.log(photo);
-        
-        return (
-                
-          <div className="carouselImageDisplay" key={photo.id}>  
-				
-                 <img  className="carouselImage" src={photo.img_src} alt={photo.earth_date} />
-                 {/* <p className="legend">Earth Date: {photo.earth_date}</p> */}
-        </div>
-        
-            );
-                })}
-		</Carousel>  
+  return (
+    <div className="mars-gallery-container">
+      <Carousel 
+        autoPlay={false}
+        infiniteLoop={true}
+        showArrows={true}
+        showIndicators={true}
+        showThumbs={true}
+        useKeyboardArrows={true}
+        dynamicHeight={true}
+        className="mars-carousel"
+      >
+        {data.photos.map((photo) => (
+          <div key={photo.id} className="carousel-slide">
+            <img 
+              src={photo.img_src} 
+              alt={`Mars Rover - ${photo.camera.full_name}`} 
+            />
+            <div className="legend">
+              <p>{photo.camera.full_name}</p>
+              <p>Sol: {photo.sol} | Date: {photo.earth_date}</p>
             </div>
-           );
+          </div>
+        ))}
+      </Carousel>
+    </div>
+  );
 }

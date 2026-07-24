@@ -1,0 +1,40 @@
+:root {
+  /* Colors */
+  --color-bg: #0b0d17;
+  --color-surface: rgba(255, 255, 255, 0.05);
+  --color-surface-solid: #11141f;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-text: #f3f3f3;
+  --color-text-muted: #8892b0;
+  --color-accent: #0b3d91;
+  --color-accent-hover: #1a56b8;
+  --color-mars: #4b2c20;
+  --color-mars-hover: #6a3f2d;
+  --color-error: #ff7b72;
+  --color-success: #7ee787;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 10px;
+  --space-3: 15px;
+  --space-4: 20px;
+  --space-5: 30px;
+  --space-6: 40px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 15px;
+  --radius-lg: 20px;
+
+  /* Shadows */
+  --shadow-card: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+  --shadow-glow: 0 0 10px rgba(11, 61, 145, 0.5);
+  --shadow-glow-hover: 0 0 20px rgba(11, 61, 145, 0.8);
+
+  /* Fonts */
+  --font-serif: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+  --font-mono: "Courier New", Courier, monospace;
+
+  /* Layout */
+  --nav-height: 64px;
+}
